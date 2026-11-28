@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogo dos Primos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #3b3f45; /* cinza: nem claro demais, nem preto */
+    color: #f2f2f2;
+  }
+  body {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+  }
+  h1 {
+    margin: 0 0 6vh 0;
+    font-size: 6vh;
+    font-weight: normal;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-shadow: 0 0.6vh 0 #1f2226;
+  }
+  canvas {
+    display: block;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+  <h1>Jogo dos Primos</h1>
+  <canvas id="espectro"></canvas>
+
+<script>
+// Fatia 1: só desenha o Espectro flutuando (linha 0 da folha = "flutuar_south", de frente).
+(function () {
+  var QUADRO_L = 96, QUADRO_A = 80;   // tamanho de cada quadro na folha
+  var LINHA = 0, QUADROS = 15;        // flutuar_south: linha 0, 15 quadros
+  var MS_POR_QUADRO = 100;            // 10 quadros por segundo
+
+  var canvas = document.getElementById('espectro');
+  var ctx = canvas.getContext('2d');
+  var folha = new Image();
+  var escala = 1;
+  var quadro = 0;
+  var ultimo = 0;
+
+  function semSuavizar() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.webkitImageSmoothingEnabled = false;
+    ctx.mozImageSmoothingEnabled = false;
+    ctx.msImageSmoothingEnabled = false;
+  }
+
+  // Aumenta em múltiplos inteiros (2x, 3x, 4x...) para o pixel art não borrar.
+  function ajustarTamanho() {
+    var alvo = window.innerHeight * 0.5;
+    escala = Math.max(1, Math.floor(alvo / QUADRO_A));
+    canvas.width = QUADRO_L * escala;
+    canvas.height = QUADRO_A * escala;
+    semSuavizar();
+    desenhar();
+  }
+
+  function desenhar() {
+    if (!folha.complete) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      folha,
+      quadro * QUADRO_L, LINHA * QUADRO_A, QUADRO_L, QUADRO_A,
+      0, 0, canvas.width, canvas.height
+    );
+  }
+
+  var pedirQuadro = window.requestAnimationFrame ||
+    window.webkitRequestAnimationFrame ||
+    function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+
+  function animar(agora) {
+    agora = agora || Date.now();
+    if (agora - ultimo >= MS_POR_QUADRO) {
+      quadro = (quadro + 1) % QUADROS;
+      ultimo = agora;
+      desenhar();
+    }
+    pedirQuadro(animar);
+  }
+
+  folha.onload = function () {
+    ajustarTamanho();
+    pedirQuadro(animar);
+  };
+  folha.src = 'avatares/espectro.png';
+  window.addEventListener('resize', ajustarTamanho);
+})();
+</script>
+</body>
+</html>
