@@ -83,7 +83,12 @@
     text-align: center;
     text-shadow: 0 0.6vh 0 #1f2226;
   }
+  #espaco { width: 1px; }
   canvas {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
     display: block;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-optimize-contrast;
@@ -103,10 +108,11 @@
     </div>
   </div>
   <h1>Jogo dos Primos</h1>
+  <div id="espaco"></div>
   <canvas id="espectro"></canvas>
 
 <script>
-// Fatia 1: o Espectro flutua de um lado para o outro da tela.
+// Fatia 1: o Espectro sobe e desce por uma curva no lado esquerdo da tela.
 (function () {
   var QUADRO_L = 96, QUADRO_A = 80;   // tamanho de cada quadro na folha
   var LINHA_FRENTE = 0;               // flutuar_south (olhando para a frente)
@@ -115,22 +121,31 @@
   var LINHA_ESQUERDA = 3;             // flutuar_west (virado para a esquerda)
   var QUADROS = 15;                   // 15 quadros por animação
   var MS_POR_QUADRO = 100;            // 10 quadros por segundo
-  var FRACAO_DO_PERCURSO = 0.5;       // usa metade da largura da tela, no centro
   var SEGUNDOS_PARA_ATRAVESSAR = 3.5; // tempo para ir de uma ponta à outra
   var SEGUNDOS_PARADO = 1.5;          // pausa em cada ponta
 
+  // Curva que o Rafael desenhou, em frações da tela (x: 0 = borda esquerda, 1 = direita;
+  // y: 0 = topo, 1 = base). É por onde passa o meio do corpo do Espectro.
+  var TOPO  = { x: 0.041, y: 0.395 };
+  var CURVA = { x: -0.05, y: 0.62 };  // puxa a curva para a esquerda, como no desenho
+  var BASE  = { x: 0.169, y: 0.804 };
+  var PE_X = 48, PE_Y = 42;           // meio do corpo dentro do quadro de 96x80
+  var MEIA_LARGURA = 22;              // metade da largura do desenho (sem a sobra transparente)
+
   var canvas = document.getElementById('espectro');
+  var espaco = document.getElementById('espaco');
   var ctx = canvas.getContext('2d');
   var folha = new Image();
   var escala = 1;
   var quadro = 0;
   var ultimo = 0;
-  var x = 0;          // posição horizontal do Espectro, em pixels da tela
-  var direcao = 1;    // 1 = indo para a direita, -1 = indo para a esquerda
+  var t = 0;          // posição na curva: 0 = topo, 1 = base
+  var direcao = 1;    // 1 = descendo, -1 = subindo
   var parado = 0;     // segundos que ainda faltam de pausa (0 = andando)
-  var linhaParado = LINHA_FRENTE;
+  var linhaParado = LINHA_COSTAS;
+  var linhaAndando = LINHA_FRENTE;
   var comecou = false;
-  var antes = 0;
+  var tempoAntes = 0;
 
   function semSuavizar() {
     ctx.imageSmoothingEnabled = false;
@@ -140,35 +155,38 @@
   }
 
   // Aumenta em múltiplos inteiros (2x, 3x, 4x...) para o pixel art não borrar.
-  // A faixa onde ele anda ocupa a largura toda da tela.
+  // O canvas cobre a tela toda (por cima, sem bloquear nada).
   function ajustarTamanho() {
     var alvo = window.innerHeight * 0.25;
     escala = Math.max(1, Math.floor(alvo / QUADRO_A));
     canvas.width = window.innerWidth;
-    canvas.height = QUADRO_A * escala;
+    canvas.height = window.innerHeight;
+    espaco.style.height = (QUADRO_A * escala) + 'px'; // mantém o quadro e o título no mesmo lugar
     semSuavizar();
     desenhar();
   }
 
+  // Ponto da curva (em pixels da tela) para uma posição t entre 0 e 1.
+  function pontoNaCurva(t) {
+    var a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
+    var x = (a * TOPO.x + b * CURVA.x + c * BASE.x) * canvas.width;
+    var y = (a * TOPO.y + b * CURVA.y + c * BASE.y) * canvas.height;
+    var minimoX = (MEIA_LARGURA + 4) * escala; // não deixa sair pela borda da tela
+    return { x: Math.max(x, minimoX), y: y };
+  }
+
   function desenhar() {
     if (!folha.complete) return;
-    var linha = parado > 0 ? linhaParado : (direcao > 0 ? LINHA_DIREITA : LINHA_ESQUERDA);
-    var largura = QUADRO_L * escala;
-    var xNaGrade = Math.round(x / escala) * escala; // anda "de pixel em pixel" da arte
+    var linha = parado > 0 ? linhaParado : linhaAndando;
+    var p = pontoNaCurva(t);
+    var esquerda = Math.round((p.x - PE_X * escala) / escala) * escala; // anda "de pixel em pixel" da arte
+    var topo = Math.round((p.y - PE_Y * escala) / escala) * escala;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(
       folha,
       quadro * QUADRO_L, linha * QUADRO_A, QUADRO_L, QUADRO_A,
-      xNaGrade, 0, largura, canvas.height
+      esquerda, topo, QUADRO_L * escala, QUADRO_A * escala
     );
-  }
-
-  // Pontas do percurso: uma faixa no meio da tela.
-  function pontas() {
-    var faixa = canvas.width * FRACAO_DO_PERCURSO;
-    var esquerda = (canvas.width - faixa) / 2;
-    var direita = esquerda + faixa - QUADRO_L * escala;
-    return { esquerda: esquerda, direita: Math.max(esquerda, direita) };
   }
 
   function parar(linha) {
@@ -177,19 +195,29 @@
   }
 
   function mover(segundos) {
-    var p = pontas();
-    if (!comecou) { x = p.esquerda; comecou = true; parar(LINHA_FRENTE); }
+    if (!comecou) { t = 0; comecou = true; parar(LINHA_COSTAS); }
 
     if (parado > 0) {
       parado -= segundos;
-      if (parado <= 0) { parado = 0; direcao = x <= p.esquerda ? 1 : -1; }
+      if (parado <= 0) { parado = 0; direcao = t <= 0 ? 1 : -1; }
       return;
     }
 
-    var velocidade = (p.direita - p.esquerda) / SEGUNDOS_PARA_ATRAVESSAR;
-    x += direcao * velocidade * segundos;
-    if (x >= p.direita) { x = p.direita; parar(LINHA_COSTAS); }  // direita: olha para trás
-    if (x <= p.esquerda) { x = p.esquerda; parar(LINHA_FRENTE); } // esquerda: olha para a frente
+    var de = pontoNaCurva(t);
+    t += direcao * segundos / SEGUNDOS_PARA_ATRAVESSAR;
+    if (t > 1) t = 1;
+    if (t < 0) t = 0;
+    var para = pontoNaCurva(t);
+
+    // Vira para o lado em que está andando.
+    var dx = para.x - de.x, dy = para.y - de.y;
+    if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+      if (Math.abs(dy) >= Math.abs(dx)) linhaAndando = dy > 0 ? LINHA_FRENTE : LINHA_COSTAS;
+      else linhaAndando = dx > 0 ? LINHA_DIREITA : LINHA_ESQUERDA;
+    }
+
+    if (t >= 1) parar(LINHA_FRENTE);  // embaixo: para olhando para a frente
+    if (t <= 0) parar(LINHA_COSTAS);  // em cima: para de costas
   }
 
   var pedirQuadro = window.requestAnimationFrame ||
@@ -198,9 +226,9 @@
 
   function animar(agora) {
     agora = agora || Date.now();
-    if (!antes) antes = agora;
-    mover(Math.min(0.1, (agora - antes) / 1000));
-    antes = agora;
+    if (!tempoAntes) tempoAntes = agora;
+    mover(Math.min(0.1, (agora - tempoAntes) / 1000));
+    tempoAntes = agora;
     if (agora - ultimo >= MS_POR_QUADRO) {
       quadro = (quadro + 1) % QUADROS;
       ultimo = agora;
