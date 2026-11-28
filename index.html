@@ -51,11 +51,14 @@
   <canvas id="espectro"></canvas>
 
 <script>
-// Fatia 1: só desenha o Espectro flutuando (linha 0 da folha = "flutuar_south", de frente).
+// Fatia 1: o Espectro flutua de um lado para o outro da tela.
 (function () {
   var QUADRO_L = 96, QUADRO_A = 80;   // tamanho de cada quadro na folha
-  var LINHA = 0, QUADROS = 15;        // flutuar_south: linha 0, 15 quadros
+  var LINHA_DIREITA = 1;              // flutuar_east (virado para a direita)
+  var LINHA_ESQUERDA = 3;             // flutuar_west (virado para a esquerda)
+  var QUADROS = 15;                   // 15 quadros por animação
   var MS_POR_QUADRO = 100;            // 10 quadros por segundo
+  var SEGUNDOS_PARA_ATRAVESSAR = 7;   // tempo para ir de uma ponta à outra
 
   var canvas = document.getElementById('espectro');
   var ctx = canvas.getContext('2d');
@@ -63,6 +66,9 @@
   var escala = 1;
   var quadro = 0;
   var ultimo = 0;
+  var x = 0;          // posição horizontal do Espectro, em pixels da tela
+  var direcao = 1;    // 1 = indo para a direita, -1 = indo para a esquerda
+  var antes = 0;
 
   function semSuavizar() {
     ctx.imageSmoothingEnabled = false;
@@ -72,10 +78,11 @@
   }
 
   // Aumenta em múltiplos inteiros (2x, 3x, 4x...) para o pixel art não borrar.
+  // A faixa onde ele anda ocupa a largura toda da tela.
   function ajustarTamanho() {
-    var alvo = window.innerHeight * 0.5;
+    var alvo = window.innerHeight * 0.25;
     escala = Math.max(1, Math.floor(alvo / QUADRO_A));
-    canvas.width = QUADRO_L * escala;
+    canvas.width = window.innerWidth;
     canvas.height = QUADRO_A * escala;
     semSuavizar();
     desenhar();
@@ -83,12 +90,23 @@
 
   function desenhar() {
     if (!folha.complete) return;
+    var linha = direcao > 0 ? LINHA_DIREITA : LINHA_ESQUERDA;
+    var largura = QUADRO_L * escala;
+    var xNaGrade = Math.round(x / escala) * escala; // anda "de pixel em pixel" da arte
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(
       folha,
-      quadro * QUADRO_L, LINHA * QUADRO_A, QUADRO_L, QUADRO_A,
-      0, 0, canvas.width, canvas.height
+      quadro * QUADRO_L, linha * QUADRO_A, QUADRO_L, QUADRO_A,
+      xNaGrade, 0, largura, canvas.height
     );
+  }
+
+  function mover(segundos) {
+    var limite = canvas.width - QUADRO_L * escala;
+    var velocidade = limite / SEGUNDOS_PARA_ATRAVESSAR;
+    x += direcao * velocidade * segundos;
+    if (x >= limite) { x = limite; direcao = -1; }
+    if (x <= 0) { x = 0; direcao = 1; }
   }
 
   var pedirQuadro = window.requestAnimationFrame ||
@@ -97,11 +115,14 @@
 
   function animar(agora) {
     agora = agora || Date.now();
+    if (!antes) antes = agora;
+    mover(Math.min(0.1, (agora - antes) / 1000));
+    antes = agora;
     if (agora - ultimo >= MS_POR_QUADRO) {
       quadro = (quadro + 1) % QUADROS;
       ultimo = agora;
-      desenhar();
     }
+    desenhar();
     pedirQuadro(animar);
   }
 
