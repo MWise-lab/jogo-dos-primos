@@ -1,0 +1,1661 @@
+{
+  "frames": [
+    {
+      "filename": "parada_south 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_east 0",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_north 0",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_west 0",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parado_south 0",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 1",
+      "frame": {
+        "x": 280,
+        "y": 512,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 2",
+      "frame": {
+        "x": 560,
+        "y": 512,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 3",
+      "frame": {
+        "x": 840,
+        "y": 512,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "acertou_south 0",
+      "frame": {
+        "x": 0,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 1",
+      "frame": {
+        "x": 280,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 2",
+      "frame": {
+        "x": 560,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 3",
+      "frame": {
+        "x": 840,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 4",
+      "frame": {
+        "x": 1120,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 5",
+      "frame": {
+        "x": 1400,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 6",
+      "frame": {
+        "x": 1680,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 7",
+      "frame": {
+        "x": 1960,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 8",
+      "frame": {
+        "x": 2240,
+        "y": 640,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 0",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 1",
+      "frame": {
+        "x": 280,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 2",
+      "frame": {
+        "x": 560,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 3",
+      "frame": {
+        "x": 840,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 4",
+      "frame": {
+        "x": 1120,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 5",
+      "frame": {
+        "x": 1400,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 6",
+      "frame": {
+        "x": 1680,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 7",
+      "frame": {
+        "x": 1960,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 8",
+      "frame": {
+        "x": 2240,
+        "y": 768,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "errou_south 0",
+      "frame": {
+        "x": 0,
+        "y": 896,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 1",
+      "frame": {
+        "x": 280,
+        "y": 896,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 2",
+      "frame": {
+        "x": 560,
+        "y": 896,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 3",
+      "frame": {
+        "x": 840,
+        "y": 896,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 4",
+      "frame": {
+        "x": 1120,
+        "y": 896,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 166
+    },
+    {
+      "filename": "correndo_east 0",
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 1",
+      "frame": {
+        "x": 280,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 2",
+      "frame": {
+        "x": 560,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 3",
+      "frame": {
+        "x": 840,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 4",
+      "frame": {
+        "x": 1120,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 5",
+      "frame": {
+        "x": 1400,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 6",
+      "frame": {
+        "x": 1680,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 7",
+      "frame": {
+        "x": 1960,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 8",
+      "frame": {
+        "x": 2240,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 9",
+      "frame": {
+        "x": 2520,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 10",
+      "frame": {
+        "x": 2800,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_east 11",
+      "frame": {
+        "x": 3080,
+        "y": 1024,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 0",
+      "frame": {
+        "x": 0,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 1",
+      "frame": {
+        "x": 280,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 2",
+      "frame": {
+        "x": 560,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 3",
+      "frame": {
+        "x": 840,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 4",
+      "frame": {
+        "x": 1120,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 5",
+      "frame": {
+        "x": 1400,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 6",
+      "frame": {
+        "x": 1680,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 7",
+      "frame": {
+        "x": 1960,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 8",
+      "frame": {
+        "x": 2240,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 9",
+      "frame": {
+        "x": 2520,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 10",
+      "frame": {
+        "x": 2800,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_west 11",
+      "frame": {
+        "x": 3080,
+        "y": 1152,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 0",
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 1",
+      "frame": {
+        "x": 280,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 2",
+      "frame": {
+        "x": 560,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 3",
+      "frame": {
+        "x": 840,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 4",
+      "frame": {
+        "x": 1120,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_east 5",
+      "frame": {
+        "x": 1400,
+        "y": 1280,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 0",
+      "frame": {
+        "x": 0,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 1",
+      "frame": {
+        "x": 280,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 2",
+      "frame": {
+        "x": 560,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 3",
+      "frame": {
+        "x": 840,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 4",
+      "frame": {
+        "x": 1120,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    },
+    {
+      "filename": "correndo_sem_efeito_west 5",
+      "frame": {
+        "x": 1400,
+        "y": 1408,
+        "w": 280,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 280,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 280,
+        "h": 128
+      },
+      "duration": 100
+    }
+  ],
+  "meta": {
+    "app": "sprite-teste (ferramentas/montar-corredora.mjs)",
+    "version": "1.0",
+    "image": "corredora-gorro.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 3360,
+      "h": 1536
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "parada_south",
+        "from": 0,
+        "to": 0,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_east",
+        "from": 1,
+        "to": 1,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_north",
+        "from": 2,
+        "to": 2,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_west",
+        "from": 3,
+        "to": 3,
+        "direction": "forward"
+      },
+      {
+        "name": "parado_south",
+        "from": 4,
+        "to": 7,
+        "direction": "forward"
+      },
+      {
+        "name": "acertou_south",
+        "from": 8,
+        "to": 16,
+        "direction": "forward"
+      },
+      {
+        "name": "acertou_sem_efeito_south",
+        "from": 17,
+        "to": 25,
+        "direction": "forward"
+      },
+      {
+        "name": "errou_south",
+        "from": 26,
+        "to": 30,
+        "direction": "forward"
+      },
+      {
+        "name": "correndo_east",
+        "from": 31,
+        "to": 42,
+        "direction": "forward"
+      },
+      {
+        "name": "correndo_west",
+        "from": 43,
+        "to": 54,
+        "direction": "forward"
+      },
+      {
+        "name": "correndo_sem_efeito_east",
+        "from": 55,
+        "to": 60,
+        "direction": "forward"
+      },
+      {
+        "name": "correndo_sem_efeito_west",
+        "from": 61,
+        "to": 66,
+        "direction": "forward"
+      }
+    ],
+    "corredora": {
+      "versao": "com gorro de Mamãe Noel",
+      "cellSize": [
+        280,
+        128
+      ],
+      "columns": 12,
+      "pivot": {
+        "x": 140,
+        "y": 108
+      },
+      "rows": [
+        {
+          "row": 0,
+          "tag": "parada_south",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 1,
+          "tag": "parada_east",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 2,
+          "tag": "parada_north",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 3,
+          "tag": "parada_west",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 4,
+          "tag": "parado_south",
+          "frames": 4,
+          "msPorQuadro": 166,
+          "repete": true
+        },
+        {
+          "row": 5,
+          "tag": "acertou_south",
+          "frames": 9,
+          "msPorQuadro": 100,
+          "repete": false
+        },
+        {
+          "row": 6,
+          "tag": "acertou_sem_efeito_south",
+          "frames": 9,
+          "msPorQuadro": 100,
+          "repete": false
+        },
+        {
+          "row": 7,
+          "tag": "errou_south",
+          "frames": 5,
+          "msPorQuadro": 166,
+          "repete": false
+        },
+        {
+          "row": 8,
+          "tag": "correndo_east",
+          "frames": 12,
+          "msPorQuadro": 100,
+          "repete": true
+        },
+        {
+          "row": 9,
+          "tag": "correndo_west",
+          "frames": 12,
+          "msPorQuadro": 100,
+          "repete": true
+        },
+        {
+          "row": 10,
+          "tag": "correndo_sem_efeito_east",
+          "frames": 6,
+          "msPorQuadro": 100,
+          "repete": true
+        },
+        {
+          "row": 11,
+          "tag": "correndo_sem_efeito_west",
+          "frames": 6,
+          "msPorQuadro": 100,
+          "repete": true
+        }
+      ]
+    }
+  }
+}

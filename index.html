@@ -34,8 +34,8 @@
     width: 70vw;
     max-width: 150vh;
     box-sizing: border-box;
-    margin: 0 0 5vh 0;
-    padding: 3.5vh 3vh 2vh 3vh;
+    margin: 0 0 3vh 0;
+    padding: 2.5vh 3vh 1vh 3vh;
     background: #e9dcc0;
     color: #2e2a24;
     border: 0.6vh solid #c9b790;
@@ -43,8 +43,8 @@
     box-shadow: 0 1vh 0 #23262a;
   }
   .pergunta {
-    margin: 0 0 3vh 0;
-    font-size: 3.2vh;
+    margin: 0 0 2vh 0;
+    font-size: 3vh;
     line-height: 1.5;
     text-align: center;
   }
@@ -57,7 +57,7 @@
     width: 49%;
     margin: 0 2% 1.5vh 0;
     box-sizing: border-box;
-    padding: 2vh;
+    padding: 1.3vh 2vh;
     background: #f6efdf;
     border: 0.4vh solid #c9b790;
     border-radius: 1vh;
@@ -76,19 +76,22 @@
     text-align: center;
   }
   h1 {
-    margin: 0 0 4vh 0;
-    font-size: 6vh;
+    margin: 0 0 1vh 0;
+    font-size: 5vh;
     font-weight: normal;
     letter-spacing: 0.1em;
     text-align: center;
     text-shadow: 0 0.6vh 0 #1f2226;
   }
-  #espaco { width: 1px; }
+  #corredora { margin-top: 1vh; }
+  .legenda {
+    margin: 1vh 0 0 0;
+    min-height: 2vh;
+    font-size: 1.8vh;
+    color: #b9bec6;
+    text-align: center;
+  }
   canvas {
-    position: fixed;
-    left: 0;
-    top: 0;
-    pointer-events: none;
     display: block;
     image-rendering: -moz-crisp-edges;
     image-rendering: -webkit-optimize-contrast;
@@ -108,11 +111,12 @@
     </div>
   </div>
   <h1>Jogo dos Primos</h1>
-  <div id="espaco"></div>
   <canvas id="espectro"></canvas>
+  <canvas id="corredora"></canvas>
+  <p class="legenda" id="legenda"></p>
 
 <script>
-// Fatia 1: o Espectro sobe e desce por uma curva no lado esquerdo da tela.
+// Fatia 1: o Espectro flutua de um lado para o outro da tela.
 (function () {
   var QUADRO_L = 96, QUADRO_A = 80;   // tamanho de cada quadro na folha
   var LINHA_FRENTE = 0;               // flutuar_south (olhando para a frente)
@@ -121,31 +125,22 @@
   var LINHA_ESQUERDA = 3;             // flutuar_west (virado para a esquerda)
   var QUADROS = 15;                   // 15 quadros por animação
   var MS_POR_QUADRO = 100;            // 10 quadros por segundo
+  var FRACAO_DO_PERCURSO = 0.5;       // usa metade da largura da tela, no centro
   var SEGUNDOS_PARA_ATRAVESSAR = 3.5; // tempo para ir de uma ponta à outra
   var SEGUNDOS_PARADO = 1.5;          // pausa em cada ponta
 
-  // Curva que o Rafael desenhou, em frações da tela (x: 0 = borda esquerda, 1 = direita;
-  // y: 0 = topo, 1 = base). É por onde passa o meio do corpo do Espectro.
-  var TOPO  = { x: 0.041, y: 0.395 };
-  var CURVA = { x: -0.05, y: 0.62 };  // puxa a curva para a esquerda, como no desenho
-  var BASE  = { x: 0.169, y: 0.804 };
-  var PE_X = 48, PE_Y = 42;           // meio do corpo dentro do quadro de 96x80
-  var MEIA_LARGURA = 22;              // metade da largura do desenho (sem a sobra transparente)
-
   var canvas = document.getElementById('espectro');
-  var espaco = document.getElementById('espaco');
   var ctx = canvas.getContext('2d');
   var folha = new Image();
   var escala = 1;
   var quadro = 0;
   var ultimo = 0;
-  var t = 0;          // posição na curva: 0 = topo, 1 = base
-  var direcao = 1;    // 1 = descendo, -1 = subindo
+  var x = 0;          // posição horizontal do Espectro, em pixels da tela
+  var direcao = 1;    // 1 = indo para a direita, -1 = indo para a esquerda
   var parado = 0;     // segundos que ainda faltam de pausa (0 = andando)
-  var linhaParado = LINHA_COSTAS;
-  var linhaAndando = LINHA_FRENTE;
+  var linhaParado = LINHA_FRENTE;
   var comecou = false;
-  var tempoAntes = 0;
+  var antes = 0;
 
   function semSuavizar() {
     ctx.imageSmoothingEnabled = false;
@@ -155,38 +150,35 @@
   }
 
   // Aumenta em múltiplos inteiros (2x, 3x, 4x...) para o pixel art não borrar.
-  // O canvas cobre a tela toda (por cima, sem bloquear nada).
+  // A faixa onde ele anda ocupa a largura toda da tela.
   function ajustarTamanho() {
     var alvo = window.innerHeight * 0.25;
     escala = Math.max(1, Math.floor(alvo / QUADRO_A));
     canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    espaco.style.height = (QUADRO_A * escala) + 'px'; // mantém o quadro e o título no mesmo lugar
+    canvas.height = QUADRO_A * escala;
     semSuavizar();
     desenhar();
   }
 
-  // Ponto da curva (em pixels da tela) para uma posição t entre 0 e 1.
-  function pontoNaCurva(t) {
-    var a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t;
-    var x = (a * TOPO.x + b * CURVA.x + c * BASE.x) * canvas.width;
-    var y = (a * TOPO.y + b * CURVA.y + c * BASE.y) * canvas.height;
-    var minimoX = (MEIA_LARGURA + 4) * escala; // não deixa sair pela borda da tela
-    return { x: Math.max(x, minimoX), y: y };
-  }
-
   function desenhar() {
     if (!folha.complete) return;
-    var linha = parado > 0 ? linhaParado : linhaAndando;
-    var p = pontoNaCurva(t);
-    var esquerda = Math.round((p.x - PE_X * escala) / escala) * escala; // anda "de pixel em pixel" da arte
-    var topo = Math.round((p.y - PE_Y * escala) / escala) * escala;
+    var linha = parado > 0 ? linhaParado : (direcao > 0 ? LINHA_DIREITA : LINHA_ESQUERDA);
+    var largura = QUADRO_L * escala;
+    var xNaGrade = Math.round(x / escala) * escala; // anda "de pixel em pixel" da arte
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(
       folha,
       quadro * QUADRO_L, linha * QUADRO_A, QUADRO_L, QUADRO_A,
-      esquerda, topo, QUADRO_L * escala, QUADRO_A * escala
+      xNaGrade, 0, largura, canvas.height
     );
+  }
+
+  // Pontas do percurso: uma faixa no meio da tela.
+  function pontas() {
+    var faixa = canvas.width * FRACAO_DO_PERCURSO;
+    var esquerda = (canvas.width - faixa) / 2;
+    var direita = esquerda + faixa - QUADRO_L * escala;
+    return { esquerda: esquerda, direita: Math.max(esquerda, direita) };
   }
 
   function parar(linha) {
@@ -195,29 +187,19 @@
   }
 
   function mover(segundos) {
-    if (!comecou) { t = 0; comecou = true; parar(LINHA_COSTAS); }
+    var p = pontas();
+    if (!comecou) { x = p.esquerda; comecou = true; parar(LINHA_FRENTE); }
 
     if (parado > 0) {
       parado -= segundos;
-      if (parado <= 0) { parado = 0; direcao = t <= 0 ? 1 : -1; }
+      if (parado <= 0) { parado = 0; direcao = x <= p.esquerda ? 1 : -1; }
       return;
     }
 
-    var de = pontoNaCurva(t);
-    t += direcao * segundos / SEGUNDOS_PARA_ATRAVESSAR;
-    if (t > 1) t = 1;
-    if (t < 0) t = 0;
-    var para = pontoNaCurva(t);
-
-    // Vira para o lado em que está andando.
-    var dx = para.x - de.x, dy = para.y - de.y;
-    if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
-      if (Math.abs(dy) >= Math.abs(dx)) linhaAndando = dy > 0 ? LINHA_FRENTE : LINHA_COSTAS;
-      else linhaAndando = dx > 0 ? LINHA_DIREITA : LINHA_ESQUERDA;
-    }
-
-    if (t >= 1) parar(LINHA_FRENTE);  // embaixo: para olhando para a frente
-    if (t <= 0) parar(LINHA_COSTAS);  // em cima: para de costas
+    var velocidade = (p.direita - p.esquerda) / SEGUNDOS_PARA_ATRAVESSAR;
+    x += direcao * velocidade * segundos;
+    if (x >= p.direita) { x = p.direita; parar(LINHA_COSTAS); }  // direita: olha para trás
+    if (x <= p.esquerda) { x = p.esquerda; parar(LINHA_FRENTE); } // esquerda: olha para a frente
   }
 
   var pedirQuadro = window.requestAnimationFrame ||
@@ -226,9 +208,9 @@
 
   function animar(agora) {
     agora = agora || Date.now();
-    if (!tempoAntes) tempoAntes = agora;
-    mover(Math.min(0.1, (agora - tempoAntes) / 1000));
-    tempoAntes = agora;
+    if (!antes) antes = agora;
+    mover(Math.min(0.1, (agora - antes) / 1000));
+    antes = agora;
     if (agora - ultimo >= MS_POR_QUADRO) {
       quadro = (quadro + 1) % QUADROS;
       ultimo = agora;
@@ -242,6 +224,149 @@
     pedirQuadro(animar);
   };
   folha.src = 'avatares/espectro.png';
+  window.addEventListener('resize', ajustarTamanho);
+})();
+</script>
+<script>
+// Fatia 2: a corredora (com gorro) passa por todas as animações, uma atrás da outra.
+(function () {
+  var CEL_L = 280, CEL_A = 128;   // tamanho de cada quadro na folha
+  var CORTE_TOPO = 8, CORTE_A = 108; // só a faixa onde tem desenho (corta a sobra de cima e de baixo)
+  var PIVO_X = 140;               // meio dos pés dentro do quadro
+  var FRACAO_DO_PERCURSO = 0.5;   // corre na mesma faixa do Espectro
+  var SEGUNDOS_CORRIDA = 2.5;     // tempo de uma ponta à outra
+
+  // linha na folha, quadros, ms por quadro, nome que aparece na tela
+  var A = {
+    paradaFrente:  { linha: 0,  quadros: 1,  ms: 1000, nome: 'parada (frente)' },
+    paradaDireita: { linha: 1,  quadros: 1,  ms: 1000, nome: 'parada (direita)' },
+    paradaCostas:  { linha: 2,  quadros: 1,  ms: 1000, nome: 'parada (costas)' },
+    paradaEsquerda:{ linha: 3,  quadros: 1,  ms: 1000, nome: 'parada (esquerda)' },
+    respirando:    { linha: 4,  quadros: 4,  ms: 166,  nome: 'parado' },
+    acertou:       { linha: 5,  quadros: 9,  ms: 100,  nome: 'acertou' },
+    acertouSem:    { linha: 6,  quadros: 9,  ms: 100,  nome: 'acertou (sem efeito)' },
+    errou:         { linha: 7,  quadros: 5,  ms: 166,  nome: 'errou' },
+    correDir:      { linha: 8,  quadros: 12, ms: 100,  nome: 'correndo' },
+    correEsq:      { linha: 9,  quadros: 12, ms: 100,  nome: 'correndo' },
+    correDirSem:   { linha: 10, quadros: 6,  ms: 100,  nome: 'correndo (sem efeito)' },
+    correEsqSem:   { linha: 11, quadros: 6,  ms: 100,  nome: 'correndo (sem efeito)' }
+  };
+
+  // Roteiro: cada passo é uma animação parada (por um tempo) ou uma corrida (até a ponta).
+  // onde: 'meio', 'esq' ou 'dir' = em que ponto da faixa ela fica.
+  var ROTEIRO = [
+    { a: A.paradaFrente,   seg: 1, onde: 'meio' },
+    { a: A.paradaDireita,  seg: 1, onde: 'meio' },
+    { a: A.paradaCostas,   seg: 1, onde: 'meio' },
+    { a: A.paradaEsquerda, seg: 1, onde: 'meio' },
+    { a: A.respirando,     seg: 2.6, onde: 'meio' },
+    { a: A.acertou,        seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.acertouSem,     seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.errou,          seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.correEsq,       corre: 'esq' },
+    { a: A.correDir,       corre: 'dir' },
+    { a: A.correEsq,       corre: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.correEsqSem,    corre: 'esq' },
+    { a: A.correDirSem,    corre: 'dir' },
+    { a: A.correEsqSem,    corre: 'meio' },
+    { a: A.respirando,     seg: 1, onde: 'meio' }
+  ];
+
+  var canvas = document.getElementById('corredora');
+  var legenda = document.getElementById('legenda');
+  var ctx = canvas.getContext('2d');
+  var folha = new Image();
+  var escala = 1;
+  var passo = 0, tempoNoPasso = 0, xPes = 0, comecou = false, antes = 0;
+
+  function semSuavizar() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.webkitImageSmoothingEnabled = false;
+    ctx.mozImageSmoothingEnabled = false;
+    ctx.msImageSmoothingEnabled = false;
+  }
+
+  function ajustarTamanho() {
+    escala = Math.max(1, Math.floor(window.innerHeight * 0.22 / CORTE_A));
+    canvas.width = window.innerWidth;
+    canvas.height = CORTE_A * escala;
+    semSuavizar();
+    desenhar();
+  }
+
+  // Pontos da faixa (onde ficam os pés), em pixels da tela.
+  function ponto(onde) {
+    var faixa = canvas.width * FRACAO_DO_PERCURSO;
+    var esq = (canvas.width - faixa) / 2 + 20 * escala;
+    var dir = (canvas.width + faixa) / 2 - 20 * escala;
+    if (onde === 'esq') return esq;
+    if (onde === 'dir') return dir;
+    return canvas.width / 2;
+  }
+
+  function entrarNoPasso(n) {
+    passo = n % ROTEIRO.length;
+    tempoNoPasso = 0;
+    var p = ROTEIRO[passo];
+    legenda.innerHTML = p.a.nome;
+  }
+
+  function quadroAtual(p) {
+    var q = Math.floor(tempoNoPasso * 1000 / p.a.ms);
+    var repete = p.corre || p.a === A.respirando || p.a.quadros === 1;
+    return repete ? q % p.a.quadros : Math.min(q, p.a.quadros - 1); // acertou/errou param no último quadro
+  }
+
+  function mover(seg) {
+    if (!comecou) { comecou = true; xPes = ponto('meio'); entrarNoPasso(0); }
+    var p = ROTEIRO[passo];
+    tempoNoPasso += seg;
+    if (p.corre) {
+      var alvo = ponto(p.corre);
+      var velocidade = (ponto('dir') - ponto('esq')) / SEGUNDOS_CORRIDA;
+      var falta = alvo - xPes;
+      var anda = velocidade * seg;
+      if (Math.abs(falta) <= anda) { xPes = alvo; entrarNoPasso(passo + 1); }
+      else xPes += falta > 0 ? anda : -anda;
+    } else if (tempoNoPasso >= p.seg) {
+      entrarNoPasso(passo + 1);
+    }
+  }
+
+  function desenhar() {
+    if (!folha.complete || !comecou) return;
+    var p = ROTEIRO[passo];
+    var esquerda = Math.round((xPes - PIVO_X * escala) / escala) * escala; // de pixel em pixel da arte
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      folha,
+      quadroAtual(p) * CEL_L, p.a.linha * CEL_A + CORTE_TOPO, CEL_L, CORTE_A,
+      esquerda, 0, CEL_L * escala, CORTE_A * escala
+    );
+  }
+
+  var pedirQuadro = window.requestAnimationFrame ||
+    window.webkitRequestAnimationFrame ||
+    function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+
+  function animar(agora) {
+    agora = agora || Date.now();
+    if (!antes) antes = agora;
+    mover(Math.min(0.1, (agora - antes) / 1000));
+    antes = agora;
+    desenhar();
+    pedirQuadro(animar);
+  }
+
+  folha.onload = function () {
+    ajustarTamanho();
+    pedirQuadro(animar);
+  };
+  folha.src = 'avatares/corredora-gorro.png';
   window.addEventListener('resize', ajustarTamanho);
 })();
 </script>
