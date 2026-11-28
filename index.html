@@ -29,8 +29,54 @@
     justify-content: center;
     font-family: 'Press Start 2P', 'Courier New', monospace;
   }
+  /* Quadro bege da interação (pergunta + 4 opções) */
+  .quadro {
+    width: 70vw;
+    max-width: 150vh;
+    box-sizing: border-box;
+    margin: 0 0 5vh 0;
+    padding: 3.5vh 3vh 2vh 3vh;
+    background: #e9dcc0;
+    color: #2e2a24;
+    border: 0.6vh solid #c9b790;
+    border-radius: 1.5vh;
+    box-shadow: 0 1vh 0 #23262a;
+  }
+  .pergunta {
+    margin: 0 0 3vh 0;
+    font-size: 3.2vh;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .opcoes {
+    font-size: 0; /* tira o espaço entre as caixinhas lado a lado */
+  }
+  .opcao {
+    display: inline-block;
+    vertical-align: top;
+    width: 49%;
+    margin: 0 2% 1.5vh 0;
+    box-sizing: border-box;
+    padding: 2vh;
+    background: #f6efdf;
+    border: 0.4vh solid #c9b790;
+    border-radius: 1vh;
+    font-size: 2.6vh;
+    line-height: 1.4;
+  }
+  .opcao:nth-child(2n) { margin-right: 0; }
+  .letra {
+    display: inline-block;
+    min-width: 4.5vh;
+    margin-right: 1.5vh;
+    padding: 0.8vh 0;
+    background: #2e2a24;
+    color: #e9dcc0;
+    border-radius: 0.6vh;
+    text-align: center;
+  }
   h1 {
-    margin: 0 0 6vh 0;
+    margin: 0 0 4vh 0;
     font-size: 6vh;
     font-weight: normal;
     letter-spacing: 0.1em;
@@ -47,6 +93,15 @@
 </style>
 </head>
 <body>
+  <div class="quadro">
+    <p class="pergunta">Aqui vai a pergunta da interação?</p>
+    <div class="opcoes">
+      <div class="opcao"><span class="letra">A</span>Opção A</div>
+      <div class="opcao"><span class="letra">B</span>Opção B</div>
+      <div class="opcao"><span class="letra">C</span>Opção C</div>
+      <div class="opcao"><span class="letra">D</span>Opção D</div>
+    </div>
+  </div>
   <h1>Jogo dos Primos</h1>
   <canvas id="espectro"></canvas>
 
