@@ -54,11 +54,15 @@
 // Fatia 1: o Espectro flutua de um lado para o outro da tela.
 (function () {
   var QUADRO_L = 96, QUADRO_A = 80;   // tamanho de cada quadro na folha
+  var LINHA_FRENTE = 0;               // flutuar_south (olhando para a frente)
   var LINHA_DIREITA = 1;              // flutuar_east (virado para a direita)
+  var LINHA_COSTAS = 2;               // flutuar_north (de costas)
   var LINHA_ESQUERDA = 3;             // flutuar_west (virado para a esquerda)
   var QUADROS = 15;                   // 15 quadros por animação
   var MS_POR_QUADRO = 100;            // 10 quadros por segundo
-  var SEGUNDOS_PARA_ATRAVESSAR = 7;   // tempo para ir de uma ponta à outra
+  var FRACAO_DO_PERCURSO = 0.5;       // usa metade da largura da tela, no centro
+  var SEGUNDOS_PARA_ATRAVESSAR = 3.5; // tempo para ir de uma ponta à outra
+  var SEGUNDOS_PARADO = 1.5;          // pausa em cada ponta
 
   var canvas = document.getElementById('espectro');
   var ctx = canvas.getContext('2d');
@@ -68,6 +72,9 @@
   var ultimo = 0;
   var x = 0;          // posição horizontal do Espectro, em pixels da tela
   var direcao = 1;    // 1 = indo para a direita, -1 = indo para a esquerda
+  var parado = 0;     // segundos que ainda faltam de pausa (0 = andando)
+  var linhaParado = LINHA_FRENTE;
+  var comecou = false;
   var antes = 0;
 
   function semSuavizar() {
@@ -90,7 +97,7 @@
 
   function desenhar() {
     if (!folha.complete) return;
-    var linha = direcao > 0 ? LINHA_DIREITA : LINHA_ESQUERDA;
+    var linha = parado > 0 ? linhaParado : (direcao > 0 ? LINHA_DIREITA : LINHA_ESQUERDA);
     var largura = QUADRO_L * escala;
     var xNaGrade = Math.round(x / escala) * escala; // anda "de pixel em pixel" da arte
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -101,12 +108,33 @@
     );
   }
 
+  // Pontas do percurso: uma faixa no meio da tela.
+  function pontas() {
+    var faixa = canvas.width * FRACAO_DO_PERCURSO;
+    var esquerda = (canvas.width - faixa) / 2;
+    var direita = esquerda + faixa - QUADRO_L * escala;
+    return { esquerda: esquerda, direita: Math.max(esquerda, direita) };
+  }
+
+  function parar(linha) {
+    parado = SEGUNDOS_PARADO;
+    linhaParado = linha;
+  }
+
   function mover(segundos) {
-    var limite = canvas.width - QUADRO_L * escala;
-    var velocidade = limite / SEGUNDOS_PARA_ATRAVESSAR;
+    var p = pontas();
+    if (!comecou) { x = p.esquerda; comecou = true; parar(LINHA_FRENTE); }
+
+    if (parado > 0) {
+      parado -= segundos;
+      if (parado <= 0) { parado = 0; direcao = x <= p.esquerda ? 1 : -1; }
+      return;
+    }
+
+    var velocidade = (p.direita - p.esquerda) / SEGUNDOS_PARA_ATRAVESSAR;
     x += direcao * velocidade * segundos;
-    if (x >= limite) { x = limite; direcao = -1; }
-    if (x <= 0) { x = 0; direcao = 1; }
+    if (x >= p.direita) { x = p.direita; parar(LINHA_COSTAS); }  // direita: olha para trás
+    if (x <= p.esquerda) { x = p.esquerda; parar(LINHA_FRENTE); } // esquerda: olha para a frente
   }
 
   var pedirQuadro = window.requestAnimationFrame ||
