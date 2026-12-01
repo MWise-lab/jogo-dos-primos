@@ -1,0 +1,1240 @@
+{
+  "frames": [
+    {
+      "filename": "parada_south 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_east 0",
+      "frame": {
+        "x": 0,
+        "y": 152,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_north 0",
+      "frame": {
+        "x": 0,
+        "y": 304,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parada_west 0",
+      "frame": {
+        "x": 0,
+        "y": 456,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "parado_south 0",
+      "frame": {
+        "x": 0,
+        "y": 608,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 1",
+      "frame": {
+        "x": 152,
+        "y": 608,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 2",
+      "frame": {
+        "x": 304,
+        "y": 608,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "parado_south 3",
+      "frame": {
+        "x": 456,
+        "y": 608,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "acertou_south 0",
+      "frame": {
+        "x": 0,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 1",
+      "frame": {
+        "x": 152,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 2",
+      "frame": {
+        "x": 304,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 3",
+      "frame": {
+        "x": 456,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 4",
+      "frame": {
+        "x": 608,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 5",
+      "frame": {
+        "x": 760,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 6",
+      "frame": {
+        "x": 912,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 7",
+      "frame": {
+        "x": 1064,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_south 8",
+      "frame": {
+        "x": 1216,
+        "y": 760,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 0",
+      "frame": {
+        "x": 0,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 1",
+      "frame": {
+        "x": 152,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 2",
+      "frame": {
+        "x": 304,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 3",
+      "frame": {
+        "x": 456,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 4",
+      "frame": {
+        "x": 608,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 5",
+      "frame": {
+        "x": 760,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 6",
+      "frame": {
+        "x": 912,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 7",
+      "frame": {
+        "x": 1064,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "acertou_sem_efeito_south 8",
+      "frame": {
+        "x": 1216,
+        "y": 912,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 100
+    },
+    {
+      "filename": "errou_south 0",
+      "frame": {
+        "x": 0,
+        "y": 1064,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 1",
+      "frame": {
+        "x": 152,
+        "y": 1064,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 2",
+      "frame": {
+        "x": 304,
+        "y": 1064,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 3",
+      "frame": {
+        "x": 456,
+        "y": 1064,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_south 4",
+      "frame": {
+        "x": 608,
+        "y": 1064,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_sem_efeito_south 0",
+      "frame": {
+        "x": 0,
+        "y": 1216,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_sem_efeito_south 1",
+      "frame": {
+        "x": 152,
+        "y": 1216,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_sem_efeito_south 2",
+      "frame": {
+        "x": 304,
+        "y": 1216,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_sem_efeito_south 3",
+      "frame": {
+        "x": 456,
+        "y": 1216,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "errou_sem_efeito_south 4",
+      "frame": {
+        "x": 608,
+        "y": 1216,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 166
+    },
+    {
+      "filename": "caminhando_east 0",
+      "frame": {
+        "x": 0,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_east 1",
+      "frame": {
+        "x": 152,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_east 2",
+      "frame": {
+        "x": 304,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_east 3",
+      "frame": {
+        "x": 456,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_east 4",
+      "frame": {
+        "x": 608,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_east 5",
+      "frame": {
+        "x": 760,
+        "y": 1368,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 0",
+      "frame": {
+        "x": 0,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 1",
+      "frame": {
+        "x": 152,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 2",
+      "frame": {
+        "x": 304,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 3",
+      "frame": {
+        "x": 456,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 4",
+      "frame": {
+        "x": 608,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    },
+    {
+      "filename": "caminhando_west 5",
+      "frame": {
+        "x": 760,
+        "y": 1520,
+        "w": 152,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 152,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 152,
+        "h": 152
+      },
+      "duration": 200
+    }
+  ],
+  "meta": {
+    "app": "sprite-teste (ferramentas/montar-goblin.mjs)",
+    "version": "1.0",
+    "image": "goblin.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1368,
+      "h": 1672
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "parada_south",
+        "from": 0,
+        "to": 0,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_east",
+        "from": 1,
+        "to": 1,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_north",
+        "from": 2,
+        "to": 2,
+        "direction": "forward"
+      },
+      {
+        "name": "parada_west",
+        "from": 3,
+        "to": 3,
+        "direction": "forward"
+      },
+      {
+        "name": "parado_south",
+        "from": 4,
+        "to": 7,
+        "direction": "forward"
+      },
+      {
+        "name": "acertou_south",
+        "from": 8,
+        "to": 16,
+        "direction": "forward"
+      },
+      {
+        "name": "acertou_sem_efeito_south",
+        "from": 17,
+        "to": 25,
+        "direction": "forward"
+      },
+      {
+        "name": "errou_south",
+        "from": 26,
+        "to": 30,
+        "direction": "forward"
+      },
+      {
+        "name": "errou_sem_efeito_south",
+        "from": 31,
+        "to": 35,
+        "direction": "forward"
+      },
+      {
+        "name": "caminhando_east",
+        "from": 36,
+        "to": 41,
+        "direction": "forward"
+      },
+      {
+        "name": "caminhando_west",
+        "from": 42,
+        "to": 47,
+        "direction": "forward"
+      }
+    ],
+    "goblin": {
+      "cellSize": [
+        152,
+        152
+      ],
+      "columns": 9,
+      "pivot": {
+        "x": 76,
+        "y": 129
+      },
+      "rows": [
+        {
+          "row": 0,
+          "tag": "parada_south",
+          "descricao": "parado, sem animação (frente)",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 1,
+          "tag": "parada_east",
+          "descricao": "parado, sem animação (direita)",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 2,
+          "tag": "parada_north",
+          "descricao": "parado, sem animação (costas)",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 3,
+          "tag": "parada_west",
+          "descricao": "parado, sem animação (esquerda)",
+          "frames": 1,
+          "msPorQuadro": 1000,
+          "repete": true
+        },
+        {
+          "row": 4,
+          "tag": "parado_south",
+          "descricao": "respirando, emburrado, mãos na cintura",
+          "frames": 4,
+          "msPorQuadro": 166,
+          "repete": true
+        },
+        {
+          "row": 5,
+          "tag": "acertou_south",
+          "descricao": "pulo com espacate no ar, faíscas nas antenas",
+          "frames": 9,
+          "msPorQuadro": 100,
+          "repete": false
+        },
+        {
+          "row": 6,
+          "tag": "acertou_sem_efeito_south",
+          "descricao": "o mesmo pulo, sem faíscas",
+          "frames": 9,
+          "msPorQuadro": 100,
+          "repete": false
+        },
+        {
+          "row": 7,
+          "tag": "errou_south",
+          "descricao": "bate o pé, bravo, fumacinha saindo das antenas",
+          "frames": 5,
+          "msPorQuadro": 166,
+          "repete": false
+        },
+        {
+          "row": 8,
+          "tag": "errou_sem_efeito_south",
+          "descricao": "o mesmo pisão, sem fumaça",
+          "frames": 5,
+          "msPorQuadro": 166,
+          "repete": false
+        },
+        {
+          "row": 9,
+          "tag": "caminhando_east",
+          "descricao": "caminhando devagar para a direita",
+          "frames": 6,
+          "msPorQuadro": 200,
+          "repete": true
+        },
+        {
+          "row": 10,
+          "tag": "caminhando_west",
+          "descricao": "caminhando devagar para a esquerda",
+          "frames": 6,
+          "msPorQuadro": 200,
+          "repete": true
+        }
+      ]
+    }
+  }
+}

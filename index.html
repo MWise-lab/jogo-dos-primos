@@ -83,7 +83,18 @@
     text-align: center;
     text-shadow: 0 0.6vh 0 #1f2226;
   }
-  #corredora { margin-top: 1vh; }
+  /* corredora e goblin lado a lado, cada um andando na sua metade da tela */
+  .palco {
+    width: 100%;
+    margin-top: 1vh;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: end;
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+  }
+  .coluna { width: 50%; }
   .legenda {
     margin: 1vh 0 0 0;
     min-height: 2vh;
@@ -112,8 +123,16 @@
   </div>
   <h1>Jogo dos Primos</h1>
   <canvas id="espectro"></canvas>
-  <canvas id="corredora"></canvas>
-  <p class="legenda" id="legenda"></p>
+  <div class="palco">
+    <div class="coluna">
+      <canvas id="corredora"></canvas>
+      <p class="legenda" id="legenda"></p>
+    </div>
+    <div class="coluna">
+      <canvas id="goblin"></canvas>
+      <p class="legenda" id="legenda-goblin"></p>
+    </div>
+  </div>
 
 <script>
 // Fatia 1: o Espectro flutua de um lado para o outro da tela.
@@ -233,7 +252,7 @@
   var CEL_L = 280, CEL_A = 128;   // tamanho de cada quadro na folha
   var CORTE_TOPO = 8, CORTE_A = 108; // só a faixa onde tem desenho (corta a sobra de cima e de baixo)
   var PIVO_X = 140;               // meio dos pés dentro do quadro
-  var FRACAO_DO_PERCURSO = 0.5;   // corre na mesma faixa do Espectro
+  var FRACAO_DO_PERCURSO = 0.8;   // corre em 80% da metade esquerda da tela (o goblin fica na direita)
   var SEGUNDOS_CORRIDA = 2.5;     // tempo de uma ponta à outra
 
   // linha na folha, quadros, ms por quadro, nome que aparece na tela
@@ -292,7 +311,7 @@
 
   function ajustarTamanho() {
     escala = Math.max(1, Math.floor(window.innerHeight * 0.22 / CORTE_A));
-    canvas.width = window.innerWidth;
+    canvas.width = Math.floor(window.innerWidth / 2);
     canvas.height = CORTE_A * escala;
     semSuavizar();
     desenhar();
@@ -367,6 +386,142 @@
     pedirQuadro(animar);
   };
   folha.src = 'avatares/corredora-gorro.png';
+  window.addEventListener('resize', ajustarTamanho);
+})();
+</script>
+<script>
+// Fatia 3: o goblin de Natal passa por todas as animações e caminha devagar de um lado para o outro.
+(function () {
+  var CEL = 152;                   // cada quadro na folha tem 152 x 152
+  var CORTE_TOPO = 0, CORTE_A = 130; // só a faixa onde tem desenho (fumaça no alto até os pés)
+  var PIVO_X = 76;                 // meio dos pés dentro do quadro
+  var FRACAO_DO_PERCURSO = 0.8;    // caminha em 80% da metade direita da tela
+  var SEGUNDOS_CAMINHADA = 6;      // devagar: tempo de uma ponta à outra
+
+  // linha na folha, quadros, ms por quadro, nome que aparece na tela
+  var A = {
+    paradoFrente:   { linha: 0,  quadros: 1, ms: 1000, nome: 'goblin parado (frente)' },
+    paradoDireita:  { linha: 1,  quadros: 1, ms: 1000, nome: 'goblin parado (direita)' },
+    paradoCostas:   { linha: 2,  quadros: 1, ms: 1000, nome: 'goblin parado (costas)' },
+    paradoEsquerda: { linha: 3,  quadros: 1, ms: 1000, nome: 'goblin parado (esquerda)' },
+    respirando:     { linha: 4,  quadros: 4, ms: 166,  nome: 'goblin parado' },
+    acertou:        { linha: 5,  quadros: 9, ms: 100,  nome: 'goblin acertou' },
+    acertouSem:     { linha: 6,  quadros: 9, ms: 100,  nome: 'goblin acertou (sem efeito)' },
+    errou:          { linha: 7,  quadros: 5, ms: 166,  nome: 'goblin errou' },
+    errouSem:       { linha: 8,  quadros: 5, ms: 166,  nome: 'goblin errou (sem efeito)' },
+    andaDir:        { linha: 9,  quadros: 6, ms: 200,  nome: 'goblin caminhando' },
+    andaEsq:        { linha: 10, quadros: 6, ms: 200,  nome: 'goblin caminhando' }
+  };
+
+  var ROTEIRO = [
+    { a: A.paradoFrente,   seg: 1, onde: 'meio' },
+    { a: A.paradoDireita,  seg: 1, onde: 'meio' },
+    { a: A.paradoCostas,   seg: 1, onde: 'meio' },
+    { a: A.paradoEsquerda, seg: 1, onde: 'meio' },
+    { a: A.respirando,     seg: 2.6, onde: 'meio' },
+    { a: A.acertou,        seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.acertouSem,     seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.errou,          seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.errouSem,       seg: 1.6, onde: 'meio' },
+    { a: A.respirando,     seg: 0.7, onde: 'meio' },
+    { a: A.andaEsq,        anda: 'esq' },
+    { a: A.andaDir,        anda: 'dir' },
+    { a: A.andaEsq,        anda: 'meio' },
+    { a: A.respirando,     seg: 1, onde: 'meio' }
+  ];
+
+  var canvas = document.getElementById('goblin');
+  var legenda = document.getElementById('legenda-goblin');
+  var ctx = canvas.getContext('2d');
+  var folha = new Image();
+  var escala = 1;
+  var passo = 0, tempoNoPasso = 0, xPes = 0, comecou = false, antes = 0;
+
+  function semSuavizar() {
+    ctx.imageSmoothingEnabled = false;
+    ctx.webkitImageSmoothingEnabled = false;
+    ctx.mozImageSmoothingEnabled = false;
+    ctx.msImageSmoothingEnabled = false;
+  }
+
+  function ajustarTamanho() {
+    escala = Math.max(1, Math.floor(window.innerHeight * 0.25 / CORTE_A));
+    canvas.width = Math.floor(window.innerWidth / 2);
+    canvas.height = CORTE_A * escala;
+    semSuavizar();
+    desenhar();
+  }
+
+  function ponto(onde) {
+    var faixa = canvas.width * FRACAO_DO_PERCURSO;
+    var esq = (canvas.width - faixa) / 2 + 20 * escala;
+    var dir = (canvas.width + faixa) / 2 - 20 * escala;
+    if (onde === 'esq') return esq;
+    if (onde === 'dir') return dir;
+    return canvas.width / 2;
+  }
+
+  function entrarNoPasso(n) {
+    passo = n % ROTEIRO.length;
+    tempoNoPasso = 0;
+    legenda.innerHTML = ROTEIRO[passo].a.nome;
+  }
+
+  function quadroAtual(p) {
+    var q = Math.floor(tempoNoPasso * 1000 / p.a.ms);
+    var repete = p.anda || p.a === A.respirando || p.a.quadros === 1;
+    return repete ? q % p.a.quadros : Math.min(q, p.a.quadros - 1); // acertou/errou param no último quadro
+  }
+
+  function mover(seg) {
+    if (!comecou) { comecou = true; xPes = ponto('meio'); entrarNoPasso(0); }
+    var p = ROTEIRO[passo];
+    tempoNoPasso += seg;
+    if (p.anda) {
+      var alvo = ponto(p.anda);
+      var velocidade = (ponto('dir') - ponto('esq')) / SEGUNDOS_CAMINHADA;
+      var falta = alvo - xPes;
+      var passoDado = velocidade * seg;
+      if (Math.abs(falta) <= passoDado) { xPes = alvo; entrarNoPasso(passo + 1); }
+      else xPes += falta > 0 ? passoDado : -passoDado;
+    } else if (tempoNoPasso >= p.seg) {
+      entrarNoPasso(passo + 1);
+    }
+  }
+
+  function desenhar() {
+    if (!folha.complete || !comecou) return;
+    var p = ROTEIRO[passo];
+    var esquerda = Math.round((xPes - PIVO_X * escala) / escala) * escala; // de pixel em pixel da arte
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(
+      folha,
+      quadroAtual(p) * CEL, p.a.linha * CEL + CORTE_TOPO, CEL, CORTE_A,
+      esquerda, 0, CEL * escala, CORTE_A * escala
+    );
+  }
+
+  var pedirQuadro = window.requestAnimationFrame ||
+    window.webkitRequestAnimationFrame ||
+    function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
+
+  function animar(agora) {
+    agora = agora || Date.now();
+    if (!antes) antes = agora;
+    mover(Math.min(0.1, (agora - antes) / 1000));
+    antes = agora;
+    desenhar();
+    pedirQuadro(animar);
+  }
+
+  folha.onload = function () {
+    ajustarTamanho();
+    pedirQuadro(animar);
+  };
+  folha.src = 'avatares/goblin.png';
   window.addEventListener('resize', ajustarTamanho);
 })();
 </script>
